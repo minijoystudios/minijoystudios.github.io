@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Joy Studios — Joyful multiplayer games on Roblox</title>
+<meta name="description" content="Mini Joy Studios is an independent game studio in the United Arab Emirates that makes free multiplayer games on Roblox, including Block Tower Blast and Jenga vs Cannon.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Mini Joy Studios">
+<meta property="og:description" content="Joyful multiplayer games on Roblox.">
+<meta property="og:image" content="assets/btb-thumb.jpg">
+<style>
+  :root {
+    --ink: #16213a;
+    --ink-soft: #4a5672;
+    --sky: #eaf5ff;
+    --paper: #ffffff;
+    --line: #dfe7f3;
+    --red: #e53935;
+    --yellow: #ffc107;
+    --green: #43a047;
+    --blue: #1e88e5;
+    --purple: #8e24aa;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 38px; height: 38px; }
+  .brand span { font-weight: 800; font-size: 1.2rem; letter-spacing: -.01em; }
+  .nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+  .nav ul a { color: var(--ink-soft); text-decoration: none; font-weight: 600; }
+  .nav ul a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(180deg, #d7ecff 0%, var(--sky) 60%, var(--paper) 100%);
+    padding: 88px 0 72px;
+    overflow: hidden;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-block; font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--purple); background: #f3e5f5; padding: 6px 12px; border-radius: 999px;
+  }
+  h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0 18px; }
+  h1 .joy { color: var(--red); }
+  .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 34em; margin: 0 0 30px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 14px 24px; border-radius: 12px; font-weight: 700; text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 6px 0 #0a1124; }
+  .btn-ghost { background: #fff; color: var(--ink); border: 2px solid var(--line); }
+  .stats { display: flex; gap: 36px; margin-top: 40px; }
+  .stat b { display: block; font-size: 1.8rem; line-height: 1.1; }
+  .stat small { color: var(--ink-soft); font-weight: 600; }
+
+  .tower { position: relative; height: 340px; }
+  .tower .blk {
+    position: absolute; left: 50%; width: 220px; height: 46px; margin-left: -110px; border-radius: 10px;
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), 0 8px 18px rgba(22,33,58,.12);
+  }
+  .tower .b1 { bottom: 0;   background: var(--green); }
+  .tower .b2 { bottom: 52px;  background: var(--blue);   transform: translateX(10px); }
+  .tower .b3 { bottom: 104px; background: var(--purple); transform: translateX(-8px); }
+  .tower .b4 { bottom: 156px; background: var(--yellow); transform: translateX(14px); }
+  .tower .b5 { bottom: 208px; background: var(--red);    transform: translateX(-4px); }
+  .tower .b6 { bottom: 260px; width: 120px; margin-left: -60px; background: var(--green); transform: translateX(6px) rotate(-6deg); }
+  .tower .ball {
+    position: absolute; width: 58px; height: 58px; border-radius: 50%; background: #1d1d1f; left: 2%; top: 38%;
+    box-shadow: inset -8px -8px 0 rgba(255,255,255,.08), 0 10px 20px rgba(0,0,0,.2);
+  }
+  .tower .trail {
+    position: absolute; left: 10%; top: 44%; width: 18%; height: 14px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255,193,7,0), rgba(255,193,7,.9));
+  }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  .section-head { max-width: 640px; margin-bottom: 40px; }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); letter-spacing: -.02em; line-height: 1.15; margin: 10px 0 12px; }
+  .section-head p { color: var(--ink-soft); margin: 0; font-size: 1.08rem; }
+
+  .games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 10px 30px rgba(22,33,58,.06); display: flex; flex-direction: column;
+  }
+  .card > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .card .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card .title { display: flex; align-items: center; gap: 14px; }
+  .card .title img { width: 54px; height: 54px; border-radius: 12px; }
+  .card h3 { margin: 0; font-size: 1.35rem; }
+  .card .tag { font-size: .85rem; color: var(--ink-soft); font-weight: 600; }
+  .card p { margin: 0; color: var(--ink-soft); }
+  .card .btn { align-self: flex-start; margin-top: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--sky); color: var(--ink); }
+
+  .about { background: var(--sky); }
+  .about .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .value { background: #fff; border-radius: var(--radius); padding: 26px; border: 1px solid var(--line); }
+  .value .dot { width: 40px; height: 40px; border-radius: 10px; margin-bottom: 14px; }
+  .value h3 { margin: 0 0 6px; font-size: 1.15rem; }
+  .value p { margin: 0; color: var(--ink-soft); }
+
+  .contact .box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .contact dl { margin: 0; padding: 32px; display: grid; grid-template-columns: max-content 1fr; gap: 14px 24px; }
+  .contact dt { font-weight: 700; color: var(--ink-soft); }
+  .contact dd { margin: 0; font-weight: 600; }
+  .contact .side { background: var(--ink); color: #fff; padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .contact .side h3 { margin: 0; font-size: 1.4rem; }
+  .contact .side p { margin: 0; color: #c9d3e8; }
+  .contact .side a { color: var(--yellow); font-weight: 700; }
+  .todo { background: #fff3b0; padding: 0 6px; border-radius: 4px; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--ink-soft); font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer p { margin: 0; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .games, .about .grid, .contact .box { grid-template-columns: 1fr; }
+    .tower { height: 300px; }
+    .nav ul { gap: 18px; }
+    .contact dl { grid-template-columns: 1fr; gap: 4px; }
+    .contact dd { margin-bottom: 10px; }
+  }
+  @media (max-width: 520px) {
+    .nav ul { display: none; }
+    .stats { gap: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="assets/favicon.svg" alt=""><span>Mini Joy Studios</span></a>
+    <ul>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Independent game studio</span>
+        <h1>We make <span class="joy">joyful</span> multiplayer games on Roblox.</h1>
+        <p class="lead">Mini Joy Studios designs, builds and runs free-to-play party games where friends team up, compete and laugh together, on PC, mobile, tablet and console.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#games">See our games</a>
+          <a class="btn btn-ghost" href="#contact">Contact us</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>2</b><small>Live games</small></div>
+          <div class="stat"><b>60K+</b><small>Visits on Roblox</small></div>
+          <div class="stat"><b>Free</b><small>To play</small></div>
+        </div>
+      </div>
+      <div class="tower" aria-hidden="true">
+        <div class="blk b1"></div><div class="blk b2"></div><div class="blk b3"></div>
+        <div class="blk b4"></div><div class="blk b5"></div><div class="blk b6"></div>
+        <div class="trail"></div><div class="ball"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Our games</span>
+        <h2>Play now on Roblox</h2>
+        <p>Both games are free to play. One player fires the cannon, everyone else tries to survive on the tower.</p>
+      </div>
+      <div class="games">
+        <article class="card">
+          <img src="assets/btb-thumb.jpg" alt="Block Tower Blast: a player fires a cannon at a tall tower of colourful blocks" loading="lazy">
+          <div class="body">
+            <div class="title">
+              <img src="assets/btb-icon.jpg" alt="">
+              <div><h3>Block Tower Blast</h3><div class="tag">Up to 21 players · Party</div></div>
+            </div>
+            <p>Survivors stand on a giant block tower in the sky while one player blasts it with a cannon. Dodge the cannonballs, reach the Black Hole, or survive until time runs out.</p>
+            <div class="chips"><span class="chip">3 game modes</span><span class="chip">5 maps</span><span class="chip">Daily quests</span><span class="chip">Leaderboards</span></div>
+            <a class="btn btn-primary" href="https://www.roblox.com/games/116597496323761" target="_blank" rel="noopener">Play on Roblox</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/jvc-thumb.jpg" alt="Jenga vs Cannon: a cannonball hits a block tower as players jump off" loading="lazy">
+          <div class="body">
+            <div class="title">
+              <img src="assets/jvc-icon.jpg" alt="">
+              <div><h3>Jenga vs Cannon</h3><div class="tag">Up to 19 players · Party</div></div>
+            </div>
+            <p>One cannon, one huge tower of blocks. Keep your balance as the tower falls apart, or take control of the cannon and knock every survivor off before the clock runs out.</p>
+            <div class="chips"><span class="chip">Easy &amp; Hard modes</span><span class="chip">9 themed maps</span><span class="chip">Play with friends</span></div>
+            <a class="btn btn-primary" href="https://www.roblox.com/games/88605683716562" target="_blank" rel="noopener">Play on Roblox</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">About us</span>
+        <h2>Small studio, big fun</h2>
+        <p>Mini Joy Studios is a game development company registered in the United Arab Emirates. We build our games in-house and keep improving them with regular updates based on what our players enjoy.</p>
+      </div>
+      <div class="grid">
+        <div class="value"><div class="dot" style="background:var(--red)"></div><h3>Made for friends</h3><p>Short, fast rounds that are easy to join and fun to play together.</p></div>
+        <div class="value"><div class="dot" style="background:var(--yellow)"></div><h3>Fair and safe</h3><p>Free to play, with clear rules and a friendly space for players of all ages.</p></div>
+        <div class="value"><div class="dot" style="background:var(--blue)"></div><h3>Always improving</h3><p>New maps, modes and fixes, guided by our players' feedback.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2>Company information</h2>
+      </div>
+      <div class="box">
+        <dl>
+          <dt>Legal name</dt><dd>MINI JOY STUDIOS - FZCO</dd>
+          <dt>Country</dt><dd>United Arab Emirates</dd>
+          <dt>Location</dt><dd>Dubai Silicon Oasis, Dubai</dd>
+          <dt>On Roblox</dt><dd><a href="https://www.roblox.com/communities/33535537" target="_blank" rel="noopener">Mini Joy Studios</a></dd>
+        </dl>
+        <div class="side">
+          <h3>Business enquiries</h3>
+          <p>For partnerships, advertising and press, reach us through our Roblox community.</p>
+          <p><a href="https://www.roblox.com/communities/33535537" target="_blank" rel="noopener">Mini Joy Studios on Roblox &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 MINI JOY STUDIOS - FZCO. All rights reserved.</p>
+    <p>Roblox is a trademark of Roblox Corporation. Mini Joy Studios is not affiliated with Roblox Corporation.</p>
+  </div>
+</footer>
+
+</body>
+</html>
